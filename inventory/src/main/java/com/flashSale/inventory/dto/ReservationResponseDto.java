@@ -11,7 +11,6 @@ import java.util.UUID;
 @Builder
 public class ReservationResponseDto {
 
-    private UUID id;
     private UUID bookingId;
     private UUID ticketTypeId;
     private Integer quantity;
