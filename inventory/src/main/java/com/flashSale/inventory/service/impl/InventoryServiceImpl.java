@@ -59,7 +59,7 @@ public class InventoryServiceImpl implements InventoryService {
         inventory.setReservedQuantity(0);
         inventory.setSoldQuantity(0);
 
-        return  inventoryMapper.toResponseDto(inventory);
+        return  inventoryMapper.toResponseDto(inventoryRepository.save(inventory));
     }
 
     @Override
@@ -159,6 +159,11 @@ public class InventoryServiceImpl implements InventoryService {
                     "Only reserved tickets can be confirmed"
             );
         }
+        if (!Instant.now().isBefore(reservation.getExpiresAt())) {
+            throw new IllegalStateException(
+                    "Reservation has expired"
+            );
+        }
 
         int updatedRows = inventoryRepository.confirmTickets(
                 reservation.getTicketTypeId(),
@@ -207,6 +212,11 @@ public class InventoryServiceImpl implements InventoryService {
 
         return reservationMapper.toResponseDto(reservationRepository.save(reservation));
     }
+
+//    @Override
+//    public ReservationResponseDto getReservation(UUID bookingId) {
+//        return null;
+//    }
 
     private Reservation getReservationForUpdate(UUID bookingId) {
 

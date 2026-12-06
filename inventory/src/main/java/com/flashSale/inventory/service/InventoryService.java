@@ -18,5 +18,7 @@ public interface InventoryService {
     ReservationResponseDto confirmReservation(UUID bookingId);
 
     ReservationResponseDto releaseReservation(UUID bookingId);
+
+//    ReservationResponseDto getReservation(UUID bookingId);
 }
 
