@@ -6,6 +6,8 @@ import com.flashSale.inventory.dto.ReservationResponseDto;
 import com.flashSale.inventory.entity.Inventory;
 import com.flashSale.inventory.entity.Reservation;
 import com.flashSale.inventory.entity.ReservationStatus;
+import com.flashSale.inventory.mapper.InventoryMapper;
+import com.flashSale.inventory.mapper.ReservationMapper;
 import com.flashSale.inventory.repository.InventoryRepository;
 import com.flashSale.inventory.repository.ReservationRepository;
 import com.flashSale.inventory.service.InventoryService;
@@ -29,6 +31,8 @@ public class InventoryServiceImpl implements InventoryService {
 
     private final InventoryRepository inventoryRepository;
     private final ReservationRepository reservationRepository;
+    private final InventoryMapper inventoryMapper;
+    private final ReservationMapper reservationMapper;
 
     @Override
     @Transactional
@@ -55,7 +59,7 @@ public class InventoryServiceImpl implements InventoryService {
         inventory.setReservedQuantity(0);
         inventory.setSoldQuantity(0);
 
-        return mapInventory(inventoryRepository.save(inventory));
+        return  inventoryMapper.toResponseDto(inventory);
     }
 
     @Override
@@ -67,7 +71,7 @@ public class InventoryServiceImpl implements InventoryService {
                         "Inventory not found for ticket type: " + ticketTypeId
                 ));
 
-        return mapInventory(inventory);
+        return inventoryMapper.toResponseDto(inventory);
     }
 
     @Override
@@ -101,7 +105,7 @@ public class InventoryServiceImpl implements InventoryService {
                 );
             }
 
-            return mapReservation(existing);
+            return reservationMapper.toResponseDto(existing);
         }
 
         // Atomic stock update
@@ -137,7 +141,7 @@ public class InventoryServiceImpl implements InventoryService {
         Reservation savedReservation =
                 reservationRepository.save(reservation);
 
-        return mapReservation(savedReservation);
+        return reservationMapper.toResponseDto(savedReservation);
     }
 
     @Override
@@ -147,7 +151,7 @@ public class InventoryServiceImpl implements InventoryService {
         Reservation reservation = getReservationForUpdate(bookingId);
 
         if (reservation.getStatus() == ReservationStatus.CONFIRMED) {
-            return mapReservation(reservation);
+            return reservationMapper.toResponseDto(reservation);
         }
 
         if (reservation.getStatus() != ReservationStatus.RESERVED) {
@@ -169,7 +173,7 @@ public class InventoryServiceImpl implements InventoryService {
 
         reservation.setStatus(ReservationStatus.CONFIRMED);
 
-        return mapReservation(reservationRepository.save(reservation));
+        return reservationMapper.toResponseDto(reservationRepository.save(reservation));
     }
 
     @Override
@@ -179,7 +183,7 @@ public class InventoryServiceImpl implements InventoryService {
         Reservation reservation = getReservationForUpdate(bookingId);
 
         if (reservation.getStatus() == ReservationStatus.RELEASED) {
-            return mapReservation(reservation);
+            return reservationMapper.toResponseDto(reservation);
         }
 
         if (reservation.getStatus() != ReservationStatus.RESERVED) {
@@ -201,7 +205,7 @@ public class InventoryServiceImpl implements InventoryService {
 
         reservation.setStatus(ReservationStatus.RELEASED);
 
-        return mapReservation(reservationRepository.save(reservation));
+        return reservationMapper.toResponseDto(reservationRepository.save(reservation));
     }
 
     private Reservation getReservationForUpdate(UUID bookingId) {
@@ -212,27 +216,4 @@ public class InventoryServiceImpl implements InventoryService {
                 ));
     }
 
-    private InventoryResponseDto mapInventory(Inventory inventory) {
-
-        return InventoryResponseDto.builder()
-                .ticketTypeId(inventory.getTicketTypeId())
-                .totalQuantity(inventory.getTotalQuantity())
-                .availableQuantity(inventory.getAvailableQuantity())
-                .reservedQuantity(inventory.getReservedQuantity())
-                .soldQuantity(inventory.getSoldQuantity())
-                .build();
-    }
-
-    private ReservationResponseDto mapReservation(
-            Reservation reservation) {
-
-        return ReservationResponseDto.builder()
-                .bookingId(reservation.getBookingId())
-                .ticketTypeId(reservation.getTicketTypeId())
-                .quantity(reservation.getQuantity())
-                .status(reservation.getStatus())
-                .expiresAt(reservation.getExpiresAt())
-                .createdAt(reservation.getCreatedAt())
-                .build();
-    }
 }
