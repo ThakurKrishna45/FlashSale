@@ -213,10 +213,6 @@ public class InventoryServiceImpl implements InventoryService {
         return reservationMapper.toResponseDto(reservationRepository.save(reservation));
     }
 
-//    @Override
-//    public ReservationResponseDto getReservation(UUID bookingId) {
-//        return null;
-//    }
 
     private Reservation getReservationForUpdate(UUID bookingId) {
 

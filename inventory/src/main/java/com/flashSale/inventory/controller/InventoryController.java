@@ -22,32 +22,24 @@ public class InventoryController {
 
     // Initialize inventory for a ticket type
     @PostMapping("/inventory/{ticketTypeId}")
-    public ResponseEntity<InventoryResponseDto> initializeInventory(
-            @PathVariable UUID ticketTypeId,
+    public ResponseEntity<InventoryResponseDto> initializeInventory(@PathVariable UUID ticketTypeId,
             @Valid @RequestBody InventoryInitializationRequestDto request) {
 
-        InventoryResponseDto response = inventoryService.initializeInventory(
-                ticketTypeId,
-                request.getTotalQuantity()
-        );
+        InventoryResponseDto response = inventoryService.initializeInventory(ticketTypeId,request.getTotalQuantity());
 
         return ResponseEntity.status(HttpStatus.CREATED).body(response);
     }
 
     // Get inventory / availability
     @GetMapping("/inventory/{ticketTypeId}")
-    public ResponseEntity<InventoryResponseDto> getInventory(
-            @PathVariable UUID ticketTypeId) {
+    public ResponseEntity<InventoryResponseDto> getInventory(@PathVariable UUID ticketTypeId) {
 
-        return ResponseEntity.ok(
-                inventoryService.getInventory(ticketTypeId)
-        );
+        return ResponseEntity.ok(inventoryService.getInventory(ticketTypeId));
     }
 
     // Reserve tickets
     @PostMapping("/reservations")
-    public ResponseEntity<ReservationResponseDto> reserveTickets(
-            @Valid @RequestBody ReservationRequestDto request) {
+    public ResponseEntity<ReservationResponseDto> reserveTickets(@Valid @RequestBody ReservationRequestDto request) {
 
         ReservationResponseDto response =
                 inventoryService.reserveTickets(request);
