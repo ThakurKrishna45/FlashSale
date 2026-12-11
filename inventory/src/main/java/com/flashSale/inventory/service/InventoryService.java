@@ -1,9 +1,9 @@
-package com.flashSale.inventory.service;
+package com.flashsale.inventory.service;
 
 
-import com.flashSale.inventory.dto.InventoryResponseDto;
-import com.flashSale.inventory.dto.ReservationRequestDto;
-import com.flashSale.inventory.dto.ReservationResponseDto;
+import com.flashsale.inventory.dto.InventoryResponseDto;
+import com.flashsale.inventory.dto.ReservationRequestDto;
+import com.flashsale.inventory.dto.ReservationResponseDto;
 
 import java.util.UUID;
 

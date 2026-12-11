@@ -1,4 +1,4 @@
-package com.flashSale.inventory.dto;
+package com.flashsale.inventory.dto;
 
 import lombok.Builder;
 import lombok.Getter;

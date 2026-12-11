@@ -1,7 +1,7 @@
-package com.flashSale.inventory.repository;
+package com.flashsale.inventory.repository;
 
-import com.flashSale.inventory.entity.Reservation;
-import com.flashSale.inventory.entity.ReservationStatus;
+import com.flashsale.inventory.entity.Reservation;
+import com.flashsale.inventory.entity.ReservationStatus;
 import org.springframework.data.jpa.repository.JpaRepository;
 
 import java.util.List;

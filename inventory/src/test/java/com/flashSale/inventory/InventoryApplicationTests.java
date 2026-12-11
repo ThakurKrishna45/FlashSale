@@ -1,4 +1,4 @@
-package com.flashSale.inventory;
+package com.flashsale.inventory;
 
 import io.github.cdimascio.dotenv.Dotenv;
 import org.junit.jupiter.api.Test;

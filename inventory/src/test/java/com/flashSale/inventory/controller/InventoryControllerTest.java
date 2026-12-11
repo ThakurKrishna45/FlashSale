@@ -1,13 +1,13 @@
-package com.flashSale.inventory.controller;
+package com.flashsale.inventory.controller;
 
 import tools.jackson.databind.ObjectMapper;
 
-import com.flashSale.inventory.dto.InventoryInitializationRequestDto;
-import com.flashSale.inventory.dto.InventoryResponseDto;
-import com.flashSale.inventory.dto.ReservationRequestDto;
-import com.flashSale.inventory.dto.ReservationResponseDto;
+import com.flashsale.inventory.dto.InventoryInitializationRequestDto;
+import com.flashsale.inventory.dto.InventoryResponseDto;
+import com.flashsale.inventory.dto.ReservationRequestDto;
+import com.flashsale.inventory.dto.ReservationResponseDto;
 
-import com.flashSale.inventory.service.InventoryService;
+import com.flashsale.inventory.service.InventoryService;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;

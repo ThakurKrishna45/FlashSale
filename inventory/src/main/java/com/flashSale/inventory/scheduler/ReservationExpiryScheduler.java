@@ -1,9 +1,9 @@
-package com.flashSale.inventory.scheduler;
+package com.flashsale.inventory.scheduler;
 
-import com.flashSale.inventory.entity.Reservation;
-import com.flashSale.inventory.entity.ReservationStatus;
-import com.flashSale.inventory.repository.ReservationRepository;
-import com.flashSale.inventory.service.InventoryService;
+import com.flashsale.inventory.entity.Reservation;
+import com.flashsale.inventory.entity.ReservationStatus;
+import com.flashsale.inventory.repository.ReservationRepository;
+import com.flashsale.inventory.service.InventoryService;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.scheduling.annotation.Scheduled;

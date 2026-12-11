@@ -1,4 +1,4 @@
-package com.flashSale.inventory.dto;
+package com.flashsale.inventory.dto;
 
 import jakarta.validation.constraints.Positive;
 import lombok.Getter;

@@ -1,8 +1,8 @@
-package com.flashSale.inventory.mapper;
+package com.flashsale.inventory.mapper;
 
 
-import com.flashSale.inventory.dto.ReservationResponseDto;
-import com.flashSale.inventory.entity.Reservation;
+import com.flashsale.inventory.dto.ReservationResponseDto;
+import com.flashsale.inventory.entity.Reservation;
 import org.mapstruct.Mapper;
 
 @Mapper(config = CentralMapperConfig.class)

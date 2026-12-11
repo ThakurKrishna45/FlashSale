@@ -1,7 +1,7 @@
-package com.flashSale.inventory.repository;
+package com.flashsale.inventory.repository;
 
 
-import com.flashSale.inventory.entity.Inventory;
+import com.flashsale.inventory.entity.Inventory;
 import org.springframework.data.jpa.repository.JpaRepository;
 
 import java.util.UUID;

@@ -1,4 +1,4 @@
-package com.flashSale.inventory.mapper;
+package com.flashsale.inventory.mapper;
 
 import org.mapstruct.MapperConfig;
 import org.mapstruct.ReportingPolicy;

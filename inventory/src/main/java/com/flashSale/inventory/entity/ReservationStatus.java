@@ -1,4 +1,4 @@
-package com.flashSale.inventory.entity;
+package com.flashsale.inventory.entity;
 
 
 public enum ReservationStatus {

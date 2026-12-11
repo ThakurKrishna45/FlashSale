@@ -1,6 +1,6 @@
-package com.flashSale.inventory.dto;
+package com.flashsale.inventory.dto;
 
-import com.flashSale.inventory.entity.ReservationStatus;
+import com.flashsale.inventory.entity.ReservationStatus;
 import lombok.Builder;
 import lombok.Getter;
 

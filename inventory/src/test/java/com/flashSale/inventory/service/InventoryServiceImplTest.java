@@ -1,11 +1,11 @@
-package com.flashSale.inventory.service;
+package com.flashsale.inventory.service;
 
-import com.flashSale.inventory.dto.*;
-import com.flashSale.inventory.entity.*;
-import com.flashSale.inventory.mapper.*;
-import com.flashSale.inventory.repository.*;
+import com.flashsale.inventory.dto.*;
+import com.flashsale.inventory.entity.*;
+import com.flashsale.inventory.mapper.*;
+import com.flashsale.inventory.repository.*;
 
-import com.flashSale.inventory.service.impl.InventoryServiceImpl;
+import com.flashsale.inventory.service.impl.InventoryServiceImpl;
 import jakarta.persistence.EntityNotFoundException;
 
 import org.junit.jupiter.api.BeforeEach;

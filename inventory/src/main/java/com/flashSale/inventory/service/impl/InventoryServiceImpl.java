@@ -1,16 +1,16 @@
-package com.flashSale.inventory.service.impl;
+package com.flashsale.inventory.service.impl;
 
-import com.flashSale.inventory.dto.InventoryResponseDto;
-import com.flashSale.inventory.dto.ReservationRequestDto;
-import com.flashSale.inventory.dto.ReservationResponseDto;
-import com.flashSale.inventory.entity.Inventory;
-import com.flashSale.inventory.entity.Reservation;
-import com.flashSale.inventory.entity.ReservationStatus;
-import com.flashSale.inventory.mapper.InventoryMapper;
-import com.flashSale.inventory.mapper.ReservationMapper;
-import com.flashSale.inventory.repository.InventoryRepository;
-import com.flashSale.inventory.repository.ReservationRepository;
-import com.flashSale.inventory.service.InventoryService;
+import com.flashsale.inventory.dto.InventoryResponseDto;
+import com.flashsale.inventory.dto.ReservationRequestDto;
+import com.flashsale.inventory.dto.ReservationResponseDto;
+import com.flashsale.inventory.entity.Inventory;
+import com.flashsale.inventory.entity.Reservation;
+import com.flashsale.inventory.entity.ReservationStatus;
+import com.flashsale.inventory.mapper.InventoryMapper;
+import com.flashsale.inventory.mapper.ReservationMapper;
+import com.flashsale.inventory.repository.InventoryRepository;
+import com.flashsale.inventory.repository.ReservationRepository;
+import com.flashsale.inventory.service.InventoryService;
 import jakarta.persistence.EntityNotFoundException;
 
 import lombok.RequiredArgsConstructor;

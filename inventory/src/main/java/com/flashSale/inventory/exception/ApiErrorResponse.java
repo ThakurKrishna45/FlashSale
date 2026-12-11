@@ -1,4 +1,4 @@
-package com.flashSale.inventory.exception;
+package com.flashsale.inventory.exception;
 
 import lombok.Builder;
 import lombok.Getter;
