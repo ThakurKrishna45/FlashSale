@@ -1,7 +1,7 @@
 package com.flashsale.booking.repository;
 
 import com.flashsale.booking.entity.Booking;
-import com.flashsale.booking.entity.BookingStatus;
+import com.flashsale.booking.enums.BookingStatus;
 import org.springframework.data.jpa.repository.JpaRepository;
 
 import java.util.List;
@@ -13,5 +13,5 @@ public interface BookingRepository extends JpaRepository<Booking, UUID> {
 
     List<Booking> findByTicketTypeId(UUID ticketTypeId);
 
-    List<Booking> findByStatus(BookingStatus status);
+    List<Booking> findByStatus(BookingStatus.BookingStatus status);
 }

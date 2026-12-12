@@ -1,6 +1,6 @@
 package com.flashsale.booking.dto;
 
-import com.flashsale.booking.entity.BookingStatus;
+import com.flashsale.booking.enums.BookingStatus;
 import lombok.Builder;
 import lombok.Getter;
 
@@ -26,7 +26,7 @@ public class BookingResponseDto {
 
     private String currency;
 
-    private BookingStatus status;
+    private BookingStatus.BookingStatus status;
 
     private String failureReason;
 

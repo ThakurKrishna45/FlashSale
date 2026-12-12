@@ -1,4 +1,4 @@
-package com.flashsale.booking.entity;
+package com.flashsale.booking.enums;
 
 public enum BookingStatus {
 
@@ -12,5 +12,6 @@ public enum BookingStatus {
 
     FAILED,
 
-    CANCELLED
+    CANCELLED;
+
 }

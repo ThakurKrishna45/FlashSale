@@ -1,5 +1,6 @@
 package com.flashsale.booking.entity;
 
+import com.flashsale.booking.enums.BookingStatus;
 import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
