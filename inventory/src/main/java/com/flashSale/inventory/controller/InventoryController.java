@@ -66,4 +66,10 @@ public class InventoryController {
                 inventoryService.releaseReservation(bookingId)
         );
     }
+
+    @GetMapping("/reservations/{bookingId}")
+    public ResponseEntity<ReservationResponseDto> getReservation(
+            @PathVariable UUID bookingId) {
+        return ResponseEntity.ok(inventoryService.getReservation(bookingId));
+    }
 }

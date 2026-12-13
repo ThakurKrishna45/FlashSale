@@ -213,6 +213,15 @@ public class InventoryServiceImpl implements InventoryService {
         return reservationMapper.toResponseDto(reservationRepository.save(reservation));
     }
 
+    @Override
+    public ReservationResponseDto getReservation(UUID bookingId) {
+        Reservation reservation = reservationRepository.findByBookingId(bookingId)
+                .orElseThrow(() -> new EntityNotFoundException(
+                        "Reservation not found for bookingId: " + bookingId
+                ));
+
+        return reservationMapper.toResponseDto(reservation);
+    }
 
     private Reservation getReservationForUpdate(UUID bookingId) {
 
