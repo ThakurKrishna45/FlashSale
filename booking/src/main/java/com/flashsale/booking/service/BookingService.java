@@ -1,5 +1,6 @@
 package com.flashsale.booking.service;
 
+import com.flashsale.booking.client.dto.ReservationResponseDto;
 import com.flashsale.booking.dto.BookingRequestDto;
 import com.flashsale.booking.dto.BookingResponseDto;
 
@@ -15,4 +16,5 @@ public interface BookingService {
     List<BookingResponseDto> getAllBookings();
 
     List<BookingResponseDto> getBookingsByEvent(UUID eventId);
+
 }

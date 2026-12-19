@@ -53,16 +53,28 @@ public class BookingServiceImpl implements BookingService {
         TicketTypeResponseDto ticketType =eventServiceClient.getTicketType(request.getTicketTypeId());
 
         // 4. Validate ticket belongs to requested event
-        if (!ticketType.getEventId().equals(request.getEventId())) {
-            throw new IllegalArgumentException("Ticket type does not belong to this event" );
+        if (ticketType.getEventId() == null ||
+                !request.getEventId().equals(ticketType.getEventId())) {
+
+            throw new IllegalArgumentException(
+                    "Ticket type does not belong to this event"
+            );
+        }
+
+        if (ticketType.getPrice() == null ||
+                ticketType.getPrice().compareTo(BigDecimal.ZERO) < 0 ||
+                ticketType.getCurrency() == null ||
+                ticketType.getCurrency().isBlank()) {
+
+            throw new IllegalStateException(
+                    "Invalid ticket pricing information"
+            );
         }
 
         // 5. Calculate booking amount using server-side price
         BigDecimal unitPrice = ticketType.getPrice();
 
-        BigDecimal totalAmount = unitPrice.multiply(
-                BigDecimal.valueOf(request.getQuantity())
-        );
+        BigDecimal totalAmount = unitPrice.multiply(BigDecimal.valueOf(request.getQuantity()));
 
         // 6. Create booking
         Booking booking = bookingMapper.toBooking(request);
@@ -118,7 +130,6 @@ public class BookingServiceImpl implements BookingService {
 
             }
 
-            // For uncertain outcomes, keep PENDING for later reconciliation.
             return bookingMapper.toResponseDto(booking);
         }
     }
