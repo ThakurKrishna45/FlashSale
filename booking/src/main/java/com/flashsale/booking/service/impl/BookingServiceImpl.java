@@ -16,7 +16,9 @@ import com.flashsale.booking.repository.BookingRepository;
 import com.flashsale.booking.service.BookingService;
 import feign.FeignException;
 import jakarta.persistence.EntityNotFoundException;
+import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 
 import java.math.BigDecimal;
@@ -24,6 +26,7 @@ import java.time.Instant;
 import java.util.List;
 import java.util.UUID;
 
+@Slf4j
 @Service
 @RequiredArgsConstructor
 public class BookingServiceImpl implements BookingService {
@@ -99,6 +102,7 @@ public class BookingServiceImpl implements BookingService {
             // 8. Reserve tickets through Inventory Service
             ReservationResponseDto reservation =inventoryServiceClient.reserveTickets(reservationRequest);
 
+
             if (!booking.getId().equals(reservation.getBookingId())
                     || reservation.getStatus() != ReservationStatus.RESERVED) {
                 throw new IllegalStateException(
@@ -121,14 +125,17 @@ public class BookingServiceImpl implements BookingService {
              * might have succeeded even if we didn't receive its response.
              */
 
-            if (exception.status() >= 400 && exception.status() < 500) {
+            int status = exception.status();
+
+            if (status == 400 || status == 404 ||
+                    status == 409 || status == 422) {
 
                 booking.setStatus(BookingStatus.FAILED);
                 booking.setFailureReason("Inventory reservation rejected");
-
                 booking = bookingRepository.save(booking);
-
             }
+            log.error("Inventory reservation failed for bookingId: {}",
+                    booking.getId(), exception);
 
             return bookingMapper.toResponseDto(booking);
         }
@@ -160,5 +167,41 @@ public class BookingServiceImpl implements BookingService {
                 .stream()
                 .map(bookingMapper::toResponseDto)
                 .toList();
+    }
+
+    @Override
+    @Transactional
+    public void reconcileBooking(UUID bookingId) {
+
+        Booking booking = bookingRepository.findById(bookingId)
+                .orElseThrow(() -> new EntityNotFoundException(
+                        "Booking not found: " + bookingId
+                ));
+
+        if (booking.getStatus() != BookingStatus.PENDING) {
+            return;
+        }
+
+        ReservationResponseDto reservation =
+                inventoryServiceClient.getReservation(bookingId);
+
+        if (reservation == null ||
+                !bookingId.equals(reservation.getBookingId())) {
+            throw new IllegalStateException("Invalid inventory reservation response");
+        }
+
+        switch (reservation.getStatus()) {
+
+            case RESERVED -> booking.setStatus(BookingStatus.RESERVED);
+
+            case RELEASED -> {
+                booking.setStatus(BookingStatus.FAILED);
+                booking.setFailureReason("Inventory reservation was released or expired");
+            }
+
+            case CONFIRMED -> booking.setStatus(BookingStatus.CONFIRMED);
+        }
+
+        bookingRepository.save(booking);
     }
 }

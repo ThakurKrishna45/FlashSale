@@ -17,4 +17,5 @@ public interface BookingService {
 
     List<BookingResponseDto> getBookingsByEvent(UUID eventId);
 
+    void reconcileBooking(UUID bookingId);
 }
